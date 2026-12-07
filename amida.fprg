@@ -1,0 +1,194 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="amida"/>
+        <attribute name="authors" value="user"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-06 09:35:07 am"/>
+        <attribute name="created" value="dXNlcjtNQVJDTzsyMDI2LTEyLTA2OzA0OjAyOjAxIGFtOzIxMzY="/>
+        <attribute name="edited" value="dXNlcjtNQVJDTzsyMDI2LTEyLTA2OzA0OjQwOjI2IGFtOzEyO3VzZXI7TUFSQ087MjAyNi0xMi0wNjswNDowMjoxNiBhbTtkb2N1bWVudE1hbmFnZW1lbnRTeXN0ZW0uZnByZzs3NTY5"/>
+        <attribute name="edited" value="dXNlcjtNQVJDTzsyMDI2LTEyLTA2OzA5OjM1OjA3IGFtOzE7MjI2MQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;WELCOME TO THE DOCUMENT MANAGEMENT SYSTEM'S MAIN MENU SECTION&quot;" newline="True"/>
+            <output expression="&quot;Please Enter:                                                                                                                                                                                                                                         &quot; &amp;&#13;&#10;&quot;1. To Log in                                                                                                                                                                    &quot; &amp;&#13;&#10;&quot;2 To sign up &quot;" newline="True"/>
+            <declare name="userNameList" type="String" array="True" size="50"/>
+            <declare name="userPasswordList" type="String" array="True" size="50"/>
+            <declare name="userCount" type="Integer" array="False" size=""/>
+            <assign variable="userCount" expression="0"/>
+            <declare name="documentOwnerList" type="String" array="True" size="100"/>
+            <declare name="documentNameList" type="String" array="True" size="100"/>
+            <declare name="documentDetailList" type="String" array="True" size="100"/>
+            <declare name="documentCount" type="Integer" array="False" size=""/>
+            <assign variable="documentCount" expression="0"/>
+            <declare name="menuChoice" type="Integer" array="False" size=""/>
+            <input variable="menuChoice"/>
+            <if expression="menuChoice == 1">
+                <then>
+                    <call expression="Login(userCount, userNameList, userPasswordList, documentCount, documentNameList, documentDetailList)"/>
+                </then>
+                <else>
+                    <if expression="menuChoice == 2">
+                        <then>
+                            <call expression="SignUp(userCount, userPasswordList, userNameList, documentCount, documentNameList, documentDetailList)"/>
+                        </then>
+                        <else>
+                            <while expression="menuChoice &lt; 1 or menuChoice &gt; 2">
+                                <output expression="&quot;Sorry, wrong input, please enter either 1 or 2&quot;" newline="True"/>
+                                <input variable="menuChoice"/>
+                                <if expression="menuChoice == 1">
+                                    <then>
+                                        <call expression="Login(userCount, userNameList, userPasswordList, documentCount, documentNameList, documentDetailList)"/>
+                                    </then>
+                                    <else>
+                                        <if expression="menuChoice == 2">
+                                            <then>
+                                                <call expression="SignUp(userCount, userPasswordList, userNameList, documentCount, documentNameList, documentDetailList)"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </else>
+                                </if>
+                            </while>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="documentCount" type="Integer" variable="">
+        <parameters/>
+        <body/>
+    </function>
+    <function name="Login" type="None" variable="">
+        <parameters>
+            <parameter name="userCount" type="Integer" array="False"/>
+            <parameter name="userNameList" type="String" array="True"/>
+            <parameter name="userPasswordList" type="String" array="True"/>
+            <parameter name="documentCount" type="Integer" array="False"/>
+            <parameter name="documentNameList" type="String" array="True"/>
+            <parameter name="documentDetailList" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="Loginname, loginpassword" type="String" array="False" size=""/>
+            <declare name="index, failchoice, welcomescreenc" type="Integer" array="False" size=""/>
+            <declare name="found" type="Boolean" array="False" size=""/>
+            <output expression="&quot;WELCOME TO THE LOG IN SECTION&quot;" newline="True"/>
+            <output expression="&quot;Enter username&quot;" newline="True"/>
+            <input variable="Loginname"/>
+            <output expression="&quot;Enter password&quot;" newline="True"/>
+            <input variable="Loginpassword"/>
+            <assign variable="found" expression="false"/>
+            <for variable="index" start="0" end="userCount - 1" direction="inc" step="1">
+                <if expression="userNameList[index] = Loginname AND&#13;&#10;userPasswordList[index] = loginpassword">
+                    <then>
+                        <assign variable="found" expression="true"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="found == true">
+                <then>
+                    <output expression="&quot;Welcome Back &quot; &amp; Loginname" newline="True"/>
+                    <output expression="&quot;This is the Welcome Document Screen, Please Enter:    &quot;   &amp;   &quot; 1. Register For A Document&quot; &amp;&#13;&#10;&quot; 2. View My Documents &quot; &amp;  &quot; 0. Logout &quot;" newline="True"/>
+                    <input variable="welcomescreenc"/>
+                    <if expression="welcomescreenc == 0">
+                        <then>
+                            <call expression="main"/>
+                        </then>
+                        <else>
+                            <if expression="welcomescreenc == 1">
+                                <then>
+                                    <call expression="registerdoc()"/>
+                                </then>
+                                <else>
+                                    <if expression="welcomescreenc == 2">
+                                        <then>
+                                            <call expression="ViewDocuments(documentCount,documentNameList, documentDetailList)"/>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;Sorry, invalid Input, account not found&quot;" newline="True"/>
+                    <output expression="&quot;Enter:    &quot; &amp; &quot;1 to try logging in again &quot; &amp; &quot; 2 to sign up and create an account &quot;" newline="True"/>
+                    <input variable="failchoice"/>
+                    <while expression="failchoice &gt; 2 or failchoice &lt; 1">
+                        <output expression="&quot;Sorry, wrong input, please enetr either 1 or 2&quot;" newline="True"/>
+                        <input variable="failchoice"/>
+                    </while>
+                    <if expression="failchoice == 1">
+                        <then>
+                            <call expression="Login(userCount, userNameList, userPasswordList, documentCount, documentNameList, documentDetailList)"/>
+                        </then>
+                        <else>
+                            <if expression="failchoice == 2">
+                                <then>
+                                    <call expression="SignUp(userCount, userPasswordList, userNameList, documentCount, documentNameList, documentDetailList)"/>
+                                </then>
+                                <else/>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="SignUp" type="None" variable="">
+        <parameters>
+            <parameter name="userCount" type="Integer" array="False"/>
+            <parameter name="userPasswordList" type="String" array="True"/>
+            <parameter name="userNameList" type="String" array="True"/>
+            <parameter name="documentCount" type="Integer" array="False"/>
+            <parameter name="documentNameList" type="String" array="True"/>
+            <parameter name="documentDetailList" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="srchoice" type="Integer" array="False" size=""/>
+            <declare name="newname, newpassword" type="String" array="False" size=""/>
+            <output expression="&quot;WELCOME TO THE SIGN UP SECTION&quot;" newline="True"/>
+            <output expression="&quot;Enter username&quot;" newline="True"/>
+            <input variable="newname"/>
+            <output expression="&quot;Enter password&quot;" newline="True"/>
+            <input variable="newpassword"/>
+            <assign variable="userNameList[userCount]" expression="newname"/>
+            <assign variable="userPasswordList[userCount]" expression="newpassword"/>
+            <assign variable="userCount" expression="userCount+1"/>
+            <output expression="&quot;Registration succesful&quot;" newline="True"/>
+            <output expression="&quot;Ener :  &quot; &amp; &quot;1 to go back to the main menu  &quot; &amp; &quot;OR &quot;  &amp; &quot; 2 to proceed into the login screen&quot;" newline="True"/>
+            <input variable="srchoice"/>
+            <if expression="srchoice == 1">
+                <then>
+                    <call expression="main()"/>
+                </then>
+                <else>
+                    <if expression="srchoice == 2">
+                        <then>
+                            <call expression="Login(userCount, userNameList, userPasswordList, documentCount, documentNameList, documentDetailList)"/>
+                        </then>
+                        <else>
+                            <while expression="srchoice &lt; 1 or srchoice &gt; 2">
+                                <output expression="&quot;Sorry, wrong input, please enetr either 1 or 2&quot;" newline="True"/>
+                                <input variable="srchoice"/>
+                            </while>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="viewdoc" type="None" variable="">
+        <parameters>
+            <parameter name="documentCount" type="Integer" array="False"/>
+            <parameter name="documentNameList" type="String" array="True"/>
+            <parameter name="documentDetailList" type="String" array="True"/>
+        </parameters>
+        <body/>
+    </function>
+</flowgorithm>
